@@ -8,13 +8,13 @@
 # with the go line in server/go.mod.
 
 # 1. The site, with scripts/build.sh: it downloads the Hugo release named in .hugo-version and checks its checksum.
-FROM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS site
+FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS site
 WORKDIR /src
 COPY . .
 RUN scripts/build.sh && test -f public/index.html
 
 # 2. The server.
-FROM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS server
+FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS server
 WORKDIR /src
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 COPY server/go.mod ./
